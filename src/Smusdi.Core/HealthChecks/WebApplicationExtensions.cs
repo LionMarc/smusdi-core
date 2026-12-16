@@ -52,6 +52,6 @@ public static class WebApplicationExtensions
             jsonWriter.WriteEndObject();
         }
 
-        return context.Response.WriteAsync(Encoding.UTF8.GetString(memoryStream.ToArray()));
+        return context.Response.WriteAsync(Encoding.UTF8.GetString(memoryStream.ToArray()), context.RequestAborted);
     }
 }

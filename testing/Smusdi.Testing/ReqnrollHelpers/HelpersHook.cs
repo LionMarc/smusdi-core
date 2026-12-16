@@ -3,10 +3,10 @@ using Reqnroll.Assist;
 
 namespace Smusdi.Testing.ReqnrollHelpers;
 
-[Binding]
 /// <summary>
 /// Reqnroll hook class used to register custom value retrievers before the test run.
 /// </summary>
+[Binding]
 public static class HelpersHook
 {
     /// <summary>

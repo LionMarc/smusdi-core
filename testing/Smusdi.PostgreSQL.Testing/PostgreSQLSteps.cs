@@ -9,6 +9,7 @@ namespace Smusdi.PostgreSQL.Testing;
 /// <summary>
 /// Reqnroll step definitions for asserting PostgreSQL database state.
 /// </summary>
+/// <param name="steps">The test service steps used to resolve PostgreSQL configuration.</param>
 [Binding]
 public sealed class PostgreSqlSteps(SmusdiServiceTestingSteps steps)
 {

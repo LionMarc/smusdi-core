@@ -40,15 +40,11 @@ public class DatabaseMigrator<T>(T migrationContext, ILogger logger) : IBeforeRu
             return connectionString;
         }
 
-        // Mask common secret fields (add more as needed)
-        string[] sensitiveKeys = new[] { "Password", "Pwd", "User Id", "Username", "AccountKey", "Secret" };
-        foreach (var key in sensitiveKeys)
-        {
-            // Match both ';Key=Value;' and ';Key=Value' at end
-            var regex = new Regex($@"(?i)(;{Regex.Escape(key)}=)[^;]*", RegexOptions.Compiled);
-            connectionString = regex.Replace(connectionString, $" ;{key}=MASKED");
-        }
+        var sensitiveInfoRegex = new Regex(
+            @"(?i)(^|;)(Password|Pwd|User\s*Id|Username|AccountKey|Secret)=[^;]*",
+            RegexOptions.Compiled,
+            TimeSpan.FromSeconds(1));
 
-        return connectionString;
+        return sensitiveInfoRegex.Replace(connectionString, "$1$2=MASKED");
     }
 }
