@@ -1,8 +1,8 @@
 ﻿namespace Smusdi.Sample.Controllers.Json;
 
-public abstract class Command
+public abstract class Command(string type, CommandStatus status)
 {
-    protected Command(string type) => this.Type = type;
+    public string Type { get; } = type;
 
-    public string Type { get; }
+    public CommandStatus Status { get; } = status;
 }

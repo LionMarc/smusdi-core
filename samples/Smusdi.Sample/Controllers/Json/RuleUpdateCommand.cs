@@ -3,7 +3,7 @@
 public class RuleUpdateCommand : Command
 {
     public RuleUpdateCommand()
-        : base("ruleUpdateCommand")
+        : base("ruleUpdateCommand", CommandStatus.Created)
     {
     }
 
