@@ -160,9 +160,9 @@ public sealed class JsonArraySplitter
 
             default:
                 {
-                    ReadOnlySpan<byte> jsonElement = utf8JsonReader.HasValueSequence ?
-                       utf8JsonReader.ValueSequence.ToArray() :
-                       utf8JsonReader.ValueSpan;
+                    ReadOnlySpan<byte> jsonElement = utf8JsonReader.HasValueSequence
+                        ? utf8JsonReader.ValueSequence.ToArray()
+                        : utf8JsonReader.ValueSpan;
                     return Encoding.UTF8.GetString(jsonElement);
                 }
         }

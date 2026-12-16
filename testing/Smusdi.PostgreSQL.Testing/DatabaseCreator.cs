@@ -8,6 +8,8 @@ namespace Smusdi.PostgreSQL.Testing;
 /// Reqnroll hooks that create and delete a temporary PostgreSQL database for scenarios
 /// tagged with <c>postgresql</c>.
 /// </summary>
+/// <param name="reqnrollOutputHelper">The Reqnroll output helper used to report database operations.</param>
+/// <param name="smusdiServiceTestingSteps">The test service steps used to pass the temporary connection string to the application.</param>
 [Binding]
 public sealed class DatabaseCreator(IReqnrollOutputHelper reqnrollOutputHelper, SmusdiServiceTestingSteps smusdiServiceTestingSteps)
 {

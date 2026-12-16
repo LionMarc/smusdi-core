@@ -11,7 +11,7 @@ internal sealed class CoucoucDeferredBackgroundService(IHostApplicationLifetime 
     protected override async Task OnHostStarted(CancellationToken stoppingToken)
     {
         this.logger.Information("From Coucou background service.");
-        await Task.Delay(30000);
+        await Task.Delay(30000, stoppingToken);
         this.logger.Information("Coucou background service is over.");
     }
 }

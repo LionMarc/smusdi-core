@@ -11,7 +11,7 @@ internal sealed class HelloDeferredBackgroundService(IHostApplicationLifetime ho
     protected override async Task OnHostStarted(CancellationToken stoppingToken)
     {
         this.logger.Information("From Hello background service.");
-        await Task.Delay(30000);
+        await Task.Delay(30000, stoppingToken);
         this.logger.Information("Hello background service is over.");
     }
 }

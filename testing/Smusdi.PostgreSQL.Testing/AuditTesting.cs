@@ -11,6 +11,7 @@ namespace Smusdi.PostgreSQL.Testing;
 /// <summary>
 /// Reqnroll step definitions for audit-related scenarios targeting the PostgreSQL database.
 /// </summary>
+/// <param name="smusdiServiceTestingSteps">The test service steps used to execute database operations within the application context.</param>
 [Binding]
 public sealed class AuditTesting(SmusdiServiceTestingSteps smusdiServiceTestingSteps)
 {

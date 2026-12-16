@@ -8,6 +8,7 @@
     <PackageId>Smusdi.Core</PackageId>
     <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
     <IsPackable>true</IsPackable>
+    <NoWarn>$(NoWarn);AV0029;AV0030</NoWarn>
     <Authors>LION Marc</Authors>
     <PackageDescription>Bootstrapper for .NET service.</PackageDescription>
     <RepositoryUrl>https://github.com/LionMarc/smusdi-core</RepositoryUrl>
