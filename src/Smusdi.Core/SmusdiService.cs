@@ -112,6 +112,8 @@ public class SmusdiService : IDisposable
 
         var mvcBuilder = builder.Services.AddControllers().AddJsonOptions(j => j.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
         mvcBuilder.AddParts(smusdiOptions);
+        builder.Services.ConfigureHttpJsonOptions(options =>
+            options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
         builder.Services
             .AddCors(o => o.AddPolicy(CorsPolicy, builder => builder.AllowAnyOrigin()

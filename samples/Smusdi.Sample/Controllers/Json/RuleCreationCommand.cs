@@ -3,7 +3,7 @@
 public class RuleCreationCommand : Command
 {
     public RuleCreationCommand()
-        : base("ruleCreationCommand")
+        : base("ruleCreationCommand", CommandStatus.Created)
     {
     }
 
